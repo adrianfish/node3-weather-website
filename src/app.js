@@ -5,6 +5,7 @@ const geocode = require("../utils/geocode.js");
 const forecast = require("../utils/forecast.js");
 
 const app = express();
+const port = process.env.PORT || 3000;
 
 // Setup static file location
 app.use(express.static(path.join(__dirname, "../public")));
@@ -55,6 +56,6 @@ app.get("*", (req, res) => {
   res.render("404", { title: "404", name: "Adrian Fish", message: "Page not found" });
 });
 
-app.listen(3000, () => {
+app.listen(port, () => {
   console.log("Server is up on port 3000");
 });
